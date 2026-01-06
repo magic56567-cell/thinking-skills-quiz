@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thinking Skills – 50 MCQs (Ordered)</title>
+<style>
+body{font-family:Arial;background:#eef2f5;padding:20px}
+.quiz{background:#fff;padding:25px;border-radius:12px;max-width:1100px;margin:auto}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ccc}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.answers{display:none;color:green;font-weight:bold}
+button{padding:10px 16px;font-size:16px;margin:6px}
+#score{font-size:20px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<div class="quiz">
+<h2>Thinking Skills – 50 MCQs (IN ORDER)</h2>
+<div id="quiz"></div>
+<button onclick="checkAnswers()">Submit</button>
+<button onclick="showAnswers()">Show correct answers</button>
+<div id="score"></div>
+</div>
+
+<script>
+const questions = [
+["Thinking skills are …",
+["intellectual skills using reasons to solve problems","objective statements","subjective statements","personal beliefs"],0],
+
+["We can define thinking skills as …",
+["mental activities you use to process information, make connections, make decisions, and create new ideas",
+"physical activities","memorization only","emotional reactions"],0],
+
+["Interpreting, constructing meaning, inferring, or explaining material refers to …",
+["Understanding","Evaluating","Creating","Remembering"],0],
+
+["Assessing, making judgments, and drawing conclusions refers to …",
+["Evaluating","Understanding","Applying","Remembering"],0],
+
+["Sensing is one of the components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Critical thinking"],0],
+
+["Seeing, hearing, touching are components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Reflective thinking skills"],0],
+
+["Memory skills are components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Critical thinking"],0],
+
+["Forming concepts is one of the components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Critical thinking"],1],
+
+["Linking ideas together is one of the components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Reflective thinking skills"],1],
+
+["Using information and understanding is one of the components of …",
+["Information Gathering","Basic Understanding","Productive Thinking","Strategic thinking skills"],2],
+
+["Strategic thinking skills are described as …",
+["Information Gathering","Basic Understanding","Productive Thinking","Thinking about thinking"],3],
+
+["Something that is causing difficulty is …",
+["Solutions","Thinking","Creative","Problem"],3],
+
+["The word gap refers to a …",
+["solution","creative","problem","thinking"],2],
+
+["The ability to identify what is important in a mass of data is …",
+["Relevant selection","Finding procedures","Identifying similarity","Problem"],0],
+
+["The ability to put together pieces of information to find a solution is …",
+["Relevant selection","Finding procedures","Identifying similarity","Critical thinking"],1],
+
+["The ability to recognize when new information is similar to old information is …",
+["Relevant selection","Finding procedures","Identifying similarity","Strategic thinking"],2],
+
+["Expressions which tell us why something is as it is are …",
+["Reasoning","Rational","Identifying similarity","Strategic thinking"],0],
+
+["A subjective statement based on personal beliefs is …",
+["Opinion","Rational","Logic","Modus Ponens"],0],
+
+["The art of reasoning well is …",
+["Logic","Rational","Deduction","Syllogism"],0],
+
+["A method of reasoning based on proposing is …",
+["Modus Ponens","Hypothetical Syllogism","Disjunctive Syllogism","Proof by contradiction"],0],
+
+["A type of reasoning where premises lead to a conclusion is …",
+["Modus Ponens","Hypothetical Syllogism","Disjunctive Syllogism","Proof by contradiction"],0],
+
+["Reasoning where truth of conclusion depends on premises is …",
+["Deductive reasoning","Rational","Identifying similarity","Reasoning"],0],
+
+["Reasoning from general premises to a specific conclusion is …",
+["Deduction","Rational","Inductive","Abductive"],0],
+
+["Theory, hypothesis, observation, confirmation is …",
+["Deductive reasoning","Rational","Inductive reasoning","Abductive conclusions"],0],
+
+["Observation, pattern, hypothesis, theory is …",
+["Inductive reasoning","Disjunctive","Identifying similarity","Proof by contradiction"],0],
+
+["Arguments that include uncertainty are …",
+["Abductive conclusions","Inductive arguments","Deductive reasoning","Disjunctive syllogism"],0],
+
+["Retrieving information from memory is …",
+["Remembering","Understanding","Applying","Analyzing"],0],
+
+["Interpreting written or spoken material is …",
+["Understanding","Applying","Analyzing","Remembering"],0],
+
+["Using learned material in new situations is …",
+["Applying","Understanding","Remembering","Analyzing"],0],
+
+["Breaking material into parts is …",
+["Analyzing","Understanding","Applying","Remembering"],0],
+
+["Assessing and drawing conclusions is …",
+["Evaluating","Creating","Understanding","Applying"],0],
+
+["Putting parts together in a new way is …",
+["Creating","Evaluating","Understanding","Applying"],0],
+
+["A process of stepping back to think better is …",
+["Creative pause","Remembering","Understanding","Applying"],0],
+
+["Creating new theories or technologies is …",
+["Technical creativity","Artistic creativity","Programmed thinking","Lateral thinking"],0],
+
+["Creativity based on skill and self-expression is …",
+["Artistic creativity","Technical creativity","Programmed thinking","Lateral thinking"],0],
+
+["Creativity relying on logical structured ways is …",
+["Technical creativity","Artistic creativity","Programmed thinking","Lateral thinking"],0],
+
+["Thinking based on patterns not linear logic is …",
+["Lateral thinking","Programmed thinking","Technical creativity","Artistic creativity"],0],
+
+["Ability to think clearly and rationally is …",
+["Critical thinking","Modus Ponens","Strategic thinking","Reasoning"],0],
+
+["Ability to engage in reflective independent thinking is …",
+["Critical thinking","Disjunctive syllogism","Proof by contradiction","Deduction"],0],
+
+["The focus of critical thinking is often the …",
+["Argument","Rational","Logic","Identifying similarity"],0],
+
+["The step that builds evaluation to act is …",
+["Take Action","Knowledge","Comprehension","Application"],0],
+
+["Considering different viewpoints is …",
+["Open-mindedness","Disjunctive syllogism","Proof by contradiction","Strategic thinking"],0],
+
+["Being precise and comprehensive is …",
+["Discipline","Deduction","Syllogism","Identifying similarity"],0],
+
+["Recognizing merit of alternative perspectives is …",
+["Judgment","Knowledge","Comprehension","Application"],0],
+
+["Rule that allows evidence to disprove a claim is …",
+["Falsifiability","Replicability","Honesty","Sufficiency"],0],
+
+["Rule that considers all evidence is …",
+["Comprehensiveness","Replicability","Honesty","Sufficiency"],0],
+
+["Rule that safeguards against error is …",
+["Replicability","Honesty","Sufficiency","Comprehensiveness"],0],
+
+["Rule stating one experiment is never enough is …",
+["Replicability","Comprehensiveness","Synthesis","Honesty"],0]
+];
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+ let d=document.createElement("div");
+ d.className="question";
+ d.innerHTML=`<b>${i+1}. ${q[0]}</b><br>`+
+ q[1].map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${x}</label><br>`).join("")+
+ `<div class="answers">Correct answer: ${q[1][q[2]]}</div>`;
+ quiz.appendChild(d);
+});
+
+function checkAnswers(){
+ let s=0;
+ document.querySelectorAll(".question").forEach((d,i)=>{
+  let c=d.querySelector("input:checked");
+  if(c){
+   if(+c.value===questions[i][2]){d.classList.add("correct");s++}
+   else d.classList.add("wrong");
+  }
+ });
+ document.getElementById("score").innerText=`Your score: ${s} / ${questions.length}`;
+}
+
+function showAnswers(){
+ document.querySelectorAll(".answers").forEach(a=>a.style.display="block");
+}
+</script>
+
+</body>
+</html>
